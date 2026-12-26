@@ -1,0 +1,18 @@
+{
+  "budget": 15,
+  "usage": [
+    {
+      "service": "compute",
+      "quantity": 100,
+      "unit_price": 0.2
+    },
+    {
+      "service": "storage",
+      "quantity": 10,
+      "unit_price": 0.1
+    }
+  ],
+  "usage_factors": {
+    "compute": 0.5
+  }
+}
