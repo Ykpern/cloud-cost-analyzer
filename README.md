@@ -8,20 +8,27 @@ Cloud-cost estimates should show which services account for a total and how assu
 
 The model combines service quantities and unit prices and applies usage factors in an optimized scenario. The independent sensitivity module uses Decimal arithmetic, evaluates 0.8x, 1.0x and 1.2x adjusted usage assumptions and checks each total against the provided budget.
 
-```mermaid
-flowchart TD
-    A["Service usage prices and budget"]
-    B["Compare baseline and adjusted usage"]
-    C["Run decimal sensitivity scenarios"]
-    D["Cost attribution report"]
-    A --> B
-    A --> C
-    B --> D
-    C --> D
-    D --> E["CLI or local HTTP response"]
-```
+### Decimal cost sensitivity
 
-The two branches use the same input. `budget_sensitivity.py` contributes its own findings to the report assembled by `cost_scenarios.py`, so the results can be inspected side by side.
+The sensitivity module evaluates three illustrative factors against the same supplied price/usage inputs using decimal arithmetic.
+
+```mermaid
+flowchart LR
+    A["Usage, unit prices and budget"] --> B["Calculate unadjusted baseline"]
+    A --> C["Apply per-service usage factor"]
+    C --> D["Evaluate 0.8x scenario"]
+    C --> E["Evaluate 1.0x scenario"]
+    C --> F["Evaluate 1.2x scenario"]
+    D --> G["Aggregate Decimal service costs"]
+    E --> G
+    F --> G
+    G --> H{"Scenario total exceeds supplied budget?"}
+    H -->|Yes| I["Flag over budget"]
+    H -->|No| J["Flag within budget"]
+    I --> K["Sensitivity totals and attribution"]
+    J --> K
+    B --> K
+```
 
 ## Getting started
 
